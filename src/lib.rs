@@ -27,6 +27,9 @@ pub mod cli;
 #[cfg(feature = "gui")]
 mod icon;
 
+#[cfg(feature = "gui")]
+mod about;
+
 // Keeps the window-subsystem GUI binary usable from a console and able to show
 // a message box before it has a window. Windows- and GUI-only.
 #[cfg(all(windows, feature = "gui"))]

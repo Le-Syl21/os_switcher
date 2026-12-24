@@ -12,6 +12,7 @@
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver};
 
+use crate::about::About;
 use crate::switcher::{is_elevated, reboot, run_self_elevated, shutdown, Entry, OsKind, Switcher};
 use eframe::egui::{self, Align, Color32, CornerRadius, Layout, Margin, RichText, Stroke, Vec2};
 use rust_i18n::t;
@@ -91,6 +92,7 @@ fn report_launch_error(message: &str) {
 /// Opens the window. `bcd` optionally overrides the BCD hive path.
 fn launch(bcd: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
     let locale = detect_locale();
+    rust_i18n::set_locale(locale);
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
@@ -106,7 +108,7 @@ fn launch(bcd: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
         options,
         Box::new(move |cc| {
             install_style(&cc.egui_ctx);
-            let mut app = SwitcherApp::new(bcd, locale);
+            let mut app = SwitcherApp::new(bcd, locale, About::new(&cc.egui_ctx));
             app.start(&cc.egui_ctx, Job::Reload);
             Ok(Box::new(app))
         }),
@@ -281,10 +283,11 @@ struct SwitcherApp {
     /// Whether the prompt-free authorization is installed (service broker on
     /// Windows, polkit policy on Linux).
     no_prompt: bool,
+    about: About,
 }
 
 impl SwitcherApp {
-    fn new(bcd: Option<PathBuf>, locale: &'static str) -> Self {
+    fn new(bcd: Option<PathBuf>, locale: &'static str, about: About) -> Self {
         SwitcherApp {
             bcd,
             entries: Vec::new(),
@@ -295,6 +298,7 @@ impl SwitcherApp {
             loaded: false,
             in_menu: crate::switcher::shortcut::is_present(),
             no_prompt: crate::switcher::authz::is_installed(),
+            about,
         }
     }
 
@@ -364,6 +368,7 @@ impl eframe::App for SwitcherApp {
             });
 
         self.confirmation(ui.ctx());
+        self.about.show(ui.ctx());
     }
 }
 
@@ -550,6 +555,9 @@ impl SwitcherApp {
                         }
                     }
                 });
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                self.about.button(ui);
+            });
         });
     }
 

@@ -25,10 +25,10 @@ required-features = ["gui"]
 
 [features]
 default = []
-# `eframe` is the only GUI dependency: it re-exports egui (used as
+# `eframe` is the only GUI toolkit: it re-exports egui (used as
 # `eframe::egui`) and pulls its own default renderer, so there is nothing else
 # to declare or keep in step.
-gui = ["dep:eframe"]
+gui = ["dep:app-update", "dep:eframe"]
 # Lets the `egui-mcp` server attach to a running instance, to drive and
 # screenshot the UI. Development only.
 inspection = ["gui", "eframe/inspection"]
@@ -38,7 +38,9 @@ regf-rs = "0.1"
 clap = { version = "4", features = ["derive"] }
 rust-i18n = "4"
 sys-locale = "0.3"
-# The only GUI dependency: eframe re-exports egui (used as `eframe::egui`) and
+# Offers the latest release in the About window.
+app-update = { version = "0.1", git = "https://github.com/Le-Syl21/app-update", optional = true }
+# The only GUI toolkit: eframe re-exports egui (used as `eframe::egui`) and
 # brings the windowing and renderer. Render with glow (OpenGL), not the default
 # wgpu — wgpu roughly doubles the dependency tree and its D3D12 backend fails to
 # build on Windows (the reason exiftool-rs pins glow too).

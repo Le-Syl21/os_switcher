@@ -194,3 +194,89 @@ menu_remove_hint:
   fr: Retirer l'entrée.
   de: Eintrag entfernen.
   es: Quitar la entrada.
+
+about:
+  en: About
+  fr: À propos
+  de: Über
+  es: Acerca de
+about_project:
+  en: The project on GitHub
+  fr: Le projet sur GitHub
+  de: Das Projekt auf GitHub
+  es: El proyecto en GitHub
+about_discord:
+  en: Questions and ideas, on Discord
+  fr: Questions et idées, sur Discord
+  de: Fragen und Ideen, auf Discord
+  es: Preguntas e ideas, en Discord
+close:
+  en: Close
+  fr: Fermer
+  de: Schließen
+  es: Cerrar
+update_check:
+  en: Try again
+  fr: Réessayer
+  de: Erneut versuchen
+  es: Reintentar
+update_checking:
+  en: Looking for a newer version…
+  fr: Recherche d'une nouvelle version…
+  de: Suche nach einer neueren Version…
+  es: Buscando una versión más reciente…
+update_check_failed:
+  en: GitHub does not answer, so it is not known whether there is a newer version.
+  fr: GitHub ne répond pas, impossible de savoir s'il existe une version plus récente.
+  de: GitHub antwortet nicht, daher ist nicht bekannt, ob es eine neuere Version gibt.
+  es: GitHub no responde, no se sabe si hay una versión más reciente.
+update_none:
+  en: This is the latest version.
+  fr: C'est la dernière version.
+  de: Dies ist die neueste Version.
+  es: Esta es la última versión.
+update_out:
+  en: Version %{version} is out
+  fr: La version %{version} est sortie
+  de: Version %{version} ist da
+  es: Ha salido la versión %{version}
+update_install:
+  en: Update
+  fr: Mettre à jour
+  de: Aktualisieren
+  es: Actualizar
+update_page:
+  en: Download it
+  fr: La télécharger
+  de: Herunterladen
+  es: Descargarla
+update_notes:
+  en: What's new
+  fr: Nouveautés
+  de: Was ist neu
+  es: Novedades
+update_downloading:
+  en: Downloading version %{version}…
+  fr: Téléchargement de la version %{version}…
+  de: Version %{version} wird heruntergeladen…
+  es: Descargando la versión %{version}…
+update_installing:
+  en: Installing version %{version}…
+  fr: Installation de la version %{version}…
+  de: Version %{version} wird installiert…
+  es: Instalando la versión %{version}…
+update_installed:
+  en: Version %{version} is in place. It runs from the next start.
+  fr: La version %{version} est en place. Elle servira au prochain démarrage.
+  de: Version %{version} ist installiert und läuft ab dem nächsten Start.
+  es: La versión %{version} está instalada. Se usará en el próximo inicio.
+update_restart:
+  en: Restart now
+  fr: Redémarrer maintenant
+  de: Jetzt neu starten
+  es: Reiniciar ahora
+update_failed:
+  en: "The update did not go through, nothing was changed: %{error}"
+  fr: "La mise à jour a échoué, rien n'a été modifié : %{error}"
+  de: "Die Aktualisierung ist fehlgeschlagen, nichts wurde geändert: %{error}"
+  es: "La actualización ha fallado, no se ha cambiado nada: %{error}"
