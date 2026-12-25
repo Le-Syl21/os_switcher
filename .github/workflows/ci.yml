@@ -78,8 +78,10 @@ jobs:
       # Windows build runners. Type-check it here on every PR against the
       # windows-gnu target — no linker needed for `cargo check`/`clippy`, so it
       # runs on the Linux runner and catches Windows-only breakage early.
+      # aws-lc (TLS of the updater) compiles C even for a type-check, hence MinGW.
       - name: Type-check the Windows target
         run: |
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64
           rustup target add x86_64-pc-windows-gnu
           cargo clippy --target x86_64-pc-windows-gnu --all-targets -- -D warnings
           cargo clippy --target x86_64-pc-windows-gnu --all-targets --features gui -- -D warnings
