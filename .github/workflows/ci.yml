@@ -101,9 +101,9 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04,     label: linux-x86_64,    kind: linux }
-          - { os: ubuntu-24.04-arm, label: linux-aarch64,   kind: linux }
+          - { os: ubuntu-24.04-arm, label: linux-arm64,   kind: linux }
           - { os: windows-latest,     label: windows-x86_64,  kind: windows }
-          - { os: windows-11-arm,   label: windows-aarch64, kind: windows }
+          - { os: windows-11-arm,   label: windows-arm64, kind: windows }
     steps:
       - uses: actions/checkout@v7
 
@@ -175,7 +175,7 @@ jobs:
           curl -fsSL https://github.com/Le-Syl21/ssign/releases/latest/download/ssign-linux-x86_64.tar.gz | tar xz
           sudo install -m755 ssign /usr/local/bin/ssign
 
-      # All four Windows archives (CLI + GUI, x86_64 + aarch64) into one dir, so
+      # All four Windows archives (CLI + GUI, x86_64 + arm64) into one dir, so
       # every exe is signed under a SINGLE Certum login: SimplySign's OTP is
       # short-lived and one-shot, so a job-per-binary (four logins) fails after
       # the first. One login, one ssign call over all of them.
@@ -226,11 +226,11 @@ jobs:
           path: dl/os-switcher-${{ github.ref_name }}-windows-x86_64.zip
           overwrite: true
 
-      - name: Re-upload signed CLI (aarch64)
+      - name: Re-upload signed CLI (arm64)
         uses: actions/upload-artifact@v7
         with:
-          name: os-switcher-${{ github.ref_name }}-windows-aarch64
-          path: dl/os-switcher-${{ github.ref_name }}-windows-aarch64.zip
+          name: os-switcher-${{ github.ref_name }}-windows-arm64
+          path: dl/os-switcher-${{ github.ref_name }}-windows-arm64.zip
           overwrite: true
 
       - name: Re-upload signed GUI (x86_64)
@@ -240,11 +240,11 @@ jobs:
           path: dl/os-switcher-gui-${{ github.ref_name }}-windows-x86_64.zip
           overwrite: true
 
-      - name: Re-upload signed GUI (aarch64)
+      - name: Re-upload signed GUI (arm64)
         uses: actions/upload-artifact@v7
         with:
-          name: os-switcher-gui-${{ github.ref_name }}-windows-aarch64
-          path: dl/os-switcher-gui-${{ github.ref_name }}-windows-aarch64.zip
+          name: os-switcher-gui-${{ github.ref_name }}-windows-arm64
+          path: dl/os-switcher-gui-${{ github.ref_name }}-windows-arm64.zip
           overwrite: true
 
   release:
@@ -258,6 +258,16 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: artifacts
+
+      # Up to 0.2.0, the ARM builds were named aarch64. The programs already installed
+      # look for that name when they update: the same files, under both names. Drop
+      # this step when those versions are gone.
+      - name: Keep the former names of the ARM builds
+        run: |
+          shopt -s nullglob
+          for f in artifacts/*/*-arm64.tar.gz artifacts/*/*-arm64.zip; do
+            cp -v "$f" "${f%arm64*}aarch64${f##*arm64}"
+          done
 
       - name: Create the release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4

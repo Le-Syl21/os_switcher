@@ -20,11 +20,15 @@ pub struct About {
 impl About {
     /// Starts looking for a newer release.
     pub fn new(ctx: &egui::Context) -> Self {
+        let arch = match std::env::consts::ARCH {
+            "aarch64" => "arm64",
+            arch => arch,
+        };
         let app = App::new("Le-Syl21/os_switcher", env!("CARGO_PKG_VERSION"))
             .asset(format!(
                 "os-switcher-gui-{{tag}}-{}-{}.{}",
                 std::env::consts::OS,
-                std::env::consts::ARCH,
+                arch,
                 if cfg!(windows) { "zip" } else { "tar.gz" }
             ))
             .binary("os-switcher-gui");
