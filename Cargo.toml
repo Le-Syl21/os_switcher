@@ -71,7 +71,7 @@ serde_json = "1"
 # The SCM dispatcher and control handler; it depends on windows-sys itself, so
 # no second Windows binding is pulled.
 windows-service = "0.8"
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Security",
     "Win32_Security_Authorization",
